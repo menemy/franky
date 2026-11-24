@@ -1530,6 +1530,7 @@ EN: "Pardon my rattling bones—could you say that again?"
         # Auto-reconnect loop with exponential backoff
         reconnect_attempts = 0
         max_reconnect_delay = 60  # Max 60 seconds between retries
+        tasks = []
 
         while True:
             try:
@@ -1603,6 +1604,7 @@ EN: "Pardon my rattling bones—could you say that again?"
 
                 # Clear buffers before reconnecting
                 self.playback_buffer.clear()
+                self.audio_input_buffer.clear()
 
                 # Check if MQTT is still connected, reconnect if needed
                 if self.enable_mqtt and not self.mqtt_client.is_connected():
