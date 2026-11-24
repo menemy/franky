@@ -12,11 +12,13 @@
 #include <math.h>
 
 // WiFi credentials
+#if __has_include("secrets.h")
+#include "secrets.h"  // local, untracked; copy secrets.h.example
+#else
 const char* ssid = "YOUR_WIFI_SSID";
 const char* password = "YOUR_WIFI_PASSWORD";
-
-// Server IP (computer running Python bot)
 const char* server_ip = "192.168.1.100";
+#endif
 
 // UDP ports for audio
 const int udp_port_send = 5001;      // ESP32 sends mic audio to this port
